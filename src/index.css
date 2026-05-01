@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ══════════════════════════════════════
+   KisanShield — Red/Black Glass Theme
+   Reactive cursor-tracking background
+   ══════════════════════════════════════ */
+
+/* ── Global Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: #050505;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-y: auto;
+}
+
+#root {
+  height: auto;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════
+   Reactive Viewport — Cursor Glow
+   ══════════════════════════════════ */
+
+.main-viewport {
+  width: 100vw;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at var(--x, 50%) var(--y, 50%),
+      rgba(231, 76, 60, 0.15) 0%,
+      rgba(52, 152, 219, 0.05) 25%,
+      rgba(0, 0, 0, 1) 60%
+    );
+  background-attachment: fixed;
+  transition: background 0.15s ease-out;
+}
+
+/* ══════════════════════
+   App Container
+   ══════════════════════ */
+
+.app {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem 1rem 3rem;
+  box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════
+   Dashboard Grid — auto-fit, no blanks
+   ══════════════════════════════════════ */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dashboard-grid__weather,
+.dashboard-grid__alerts {
+  min-width: 0;
+}
+
+/* ══════════════════
+   Loading Screen
+   ══════════════════ */
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.loading-screen__icon {
+  font-size: 3.5rem;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.loading-screen__text {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+.loading-screen__bar {
+  width: 12rem;
+  height: 0.1875rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.125rem;
+  overflow: hidden;
+}
+
+.loading-screen__bar::after {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff4d4d, #00d4ff);
+  border-radius: 0.125rem;
+  animation: loading-slide 1.5s ease-in-out infinite;
+}
+
+@keyframes loading-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* ══════════════════
+   Error Notice
+   ══════════════════ */
+
+.error-notice {
+  background: rgba(255, 77, 77, 0.08);
+  border: 0.0625rem solid rgba(255, 77, 77, 0.3);
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  color: #ff4d4d;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(0.625rem);
+}
+
+/* ══════════════════
+   Footer
+   ══════════════════ */
+
+.footer {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.25);
+  border-top: 0.0625rem solid rgba(255, 0, 0, 0.1);
+  margin-top: 2rem;
+}
+
+.footer a {
+  color: #00d4ff;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  color: #ff4d4d;
+}
+
+/* ══════════════════════════
+   Mock / Simulation Panel
+   ══════════════════════════ */
+
+.mock-panel {
+  background: rgba(20, 20, 20, 0.6);
+  border: 0.0625rem solid rgba(255, 0, 0, 0.2);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+  backdrop-filter: blur(1.25rem);
+}
+
+.mock-panel__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00d4ff;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mock-panel__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.mock-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mock-panel__field label {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.mock-panel__field input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.0625rem solid rgba(255, 0, 0, 0.15);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mock-panel__field input:focus {
+  outline: none;
+  border-color: #ff4d4d;
+  box-shadow: 0 0 0.75rem rgba(255, 77, 77, 0.15);
+}
+
+.mock-panel__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.mock-panel__btn {
+  padding: 0.625rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+
+.mock-panel__btn:hover {
+  transform: translateY(-0.0625rem);
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.4);
+}
+
+.mock-panel__btn:active {
+  transform: translateY(0);
+}
+
+.mock-panel__btn--frost {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: #fff;
+}
+
+.mock-panel__btn--heat {
+  background: linear-gradient(135deg, #dc2626, #f59e0b);
+  color: #fff;
+}
+
+.mock-panel__btn--apply {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: #fff;
+}
+
+.mock-panel__btn--reset {
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ══════════════════════════════
+   Breakpoints — Mobile-First
+   ══════════════════════════════ */
+
+@media (min-width: 600px) {
+  .mock-panel__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mock-panel__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 106.25%;
+  }
+  .app {
+    padding: 1rem 2rem 3rem;
+  }
+  .mock-panel__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mock-panel__actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 112.5%;
+  }
+}

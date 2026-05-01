@@ -1,0 +1,114 @@
+/* ══════════════════════════════════════
+   Action Banner — Red/Black Glass Theme
+   ══════════════════════════════════════ */
+
+.action-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+  margin-bottom: 1.25rem;
+  border: 0.0625rem solid rgba(255, 0, 0, 0.2);
+  backdrop-filter: blur(1.25rem);
+}
+
+.action-banner--critical {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.35), rgba(20, 20, 20, 0.8));
+  box-shadow: 0 0 2rem rgba(255, 0, 0, 0.3), inset 0 0 1.25rem rgba(255, 0, 0, 0.05);
+  border-color: rgba(255, 0, 0, 0.5);
+  animation: banner-flash 1.5s ease-in-out infinite;
+}
+
+.action-banner--warning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(20, 20, 20, 0.8));
+  box-shadow: 0 0 1.5rem rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.action-banner--watch {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(20, 20, 20, 0.8));
+  box-shadow: 0 0 1.25rem rgba(0, 212, 255, 0.15);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.action-banner--safe {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 20, 20, 0.8));
+  box-shadow: 0 0 1.25rem rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.action-banner__pulse {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.action-banner__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.action-banner__message {
+  text-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.6);
+  line-height: 1.4;
+  color: #ff4d4d;
+}
+
+.action-banner--safe .action-banner__message {
+  color: #10b981;
+}
+
+.action-banner--watch .action-banner__message {
+  color: #00d4ff;
+}
+
+.action-banner__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 62.4375rem;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(0.25rem);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes banner-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (min-width: 768px) {
+  .action-banner {
+    font-size: 1.375rem;
+    padding: 1.5rem 2rem;
+  }
+  .action-banner__content {
+    flex-direction: row;
+    justify-content: center;
+  }
+}

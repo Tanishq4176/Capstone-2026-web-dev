@@ -1,0 +1,95 @@
+/* ══════════════════════════════════════════
+   Forecast Strip — Red/Black Glass Theme
+   ══════════════════════════════════════════ */
+
+.forecast-strip {
+  margin-top: 1.5rem;
+}
+
+.forecast-strip__title {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  color: #00d4ff;
+  margin-bottom: 0.625rem;
+}
+
+.forecast-strip__scroll {
+  display: flex;
+  gap: 0.625rem;
+  overflow-x: auto;
+  padding-bottom: 0.625rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.forecast-strip__scroll::-webkit-scrollbar {
+  height: 0.1875rem;
+}
+
+.forecast-strip__scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.125rem;
+}
+
+.forecast-strip__scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 77, 77, 0.4);
+  border-radius: 0.125rem;
+}
+
+.forecast-strip__item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  min-width: 5rem;
+  background: rgba(20, 20, 20, 0.6);
+  border: 0.0625rem solid rgba(255, 0, 0, 0.15);
+  border-radius: 0.75rem;
+  scroll-snap-align: start;
+  backdrop-filter: blur(1.25rem);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-strip__item:hover {
+  transform: translateY(-0.1875rem);
+  border-color: rgba(255, 77, 77, 0.4);
+  box-shadow: 0 0 0.75rem rgba(255, 77, 77, 0.1);
+}
+
+.forecast-strip__time {
+  font-size: 0.625rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.forecast-strip__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  filter: drop-shadow(0 0 0.25rem rgba(0, 212, 255, 0.3));
+}
+
+.forecast-strip__temp {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.forecast-strip__detail {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@media (min-width: 768px) {
+  .forecast-strip__item {
+    min-width: 5.5rem;
+    padding: 0.75rem 1rem;
+  }
+  .forecast-strip__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
